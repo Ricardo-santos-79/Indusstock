@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indusstock Pro</title>
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root{
+      --bg:#0b1220;--card:#ffffff;--text:#0f172a;--muted:#64748b;--line:#dbe4f0;
+      --brand:#2563eb;--brand2:#1d4ed8;--ok:#16a34a;--warn:#ea580c;--danger:#dc2626;
+      --radius:20px;--shadow:0 12px 30px rgba(15,23,42,.12);
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#0b1220 0,#0f172a 180px,#eef4fb 180px,#eef4fb 100%);color:var(--text)}
+    .shell{max-width:1260px;margin:0 auto;padding:16px}.hidden{display:none!important}.muted{color:var(--muted)} .small{font-size:12px}
+    .login-screen{min-height:100vh;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,#0b1220,#0f172a 55%,#1d4ed8)}
+    .login-card{width:100%;max-width:440px;background:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow)}
+    .login-logo,.logo{display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#1e40af);color:#fff;font-weight:700}
+    .login-logo{width:70px;height:70px;border-radius:22px;font-size:30px;margin-bottom:14px}.logo{width:56px;height:56px;border-radius:18px;font-size:26px;box-shadow:0 10px 24px rgba(37,99,235,.35)}
+    .hero{color:#fff;padding:14px 2px 18px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand-wrap{display:flex;align-items:center;gap:14px}
+    .brand-title{font-size:28px;font-weight:700;line-height:1.1}.brand-sub{opacity:.82;font-size:14px;margin-top:4px}.hero-actions,.toolbar,.job-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{border:none;border-radius:14px;padding:12px 16px;font-weight:700;cursor:pointer;min-height:46px}.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand2)}
+    .btn-light{background:#fff;color:#0f172a}.btn-soft{background:#dbeafe;color:#1e3a8a}.btn-danger{background:var(--danger);color:#fff}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}@media(min-width:900px){.stats{grid-template-columns:repeat(5,1fr)}}
+    .stat{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px}.stat .label{font-size:13px;opacity:.82}.stat .value{font-size:30px;font-weight:700;margin-top:6px}
+    .content{display:grid;grid-template-columns:1fr;gap:18px;margin-top:8px}@media(min-width:1020px){.content{grid-template-columns:440px 1fr}}
+    .card,.job{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px}.job{border-radius:20px;padding:16px;margin-bottom:14px}
+    h2,h3{margin:0 0 12px}.section-sub{color:var(--muted);font-size:14px;margin-top:-4px;margin-bottom:12px}
+    .grid{display:grid;gap:12px}.row2,.searchbar,.meta{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:700px){.row2{grid-template-columns:1fr 1fr}}@media(min-width:850px){.searchbar{grid-template-columns:2fr 1fr 1fr auto}}@media(min-width:720px){.meta{grid-template-columns:repeat(2,1fr)}}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:6px} input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:15px;font-size:15px;background:#fff;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#93c5fd;box-shadow:0 0 0 4px rgba(59,130,246,.12)} textarea{min-height:98px;resize:vertical}
+    .job-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}.job-title{font-size:20px;font-weight:700}.job-sub{font-size:14px;color:var(--muted);margin-top:4px}
+    .badge{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700}.b-pendente{background:#f1f5f9;color:#334155}.b-curso{background:#dbeafe;color:#1d4ed8}.b-concluido{background:#dcfce7;color:#166534}.b-urgente{background:#ffedd5;color:#c2410c}
+    .meta-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px}.meta-box .k{font-size:12px;color:var(--muted)}.meta-box .v{font-weight:700;margin-top:4px}
+    .job-photo{width:100%;max-width:240px;border-radius:16px;border:1px solid var(--line);display:block;margin-top:8px}.empty{text-align:center;color:var(--muted);padding:28px 12px}.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700}
+  </style>
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">I</div>
+      <h2>Indusstock Pro</h2>
+      <div class="section-sub">Gestão de obras, assistência técnica e intervenções no terreno.</div>
+      <div class="grid">
+        <div><label>Utilizador</label><input id="loginUser" value="admin"></div>
+        <div><label>Password</label><input id="loginPass" type="password" placeholder="1234"></div>
+      </div>
+      <div class="toolbar"><button class="btn btn-primary" onclick="login()">Entrar</button></div>
+      <div class="pill-row"><span class="pill">Manutenção</span><span class="pill">Robótica</span><span class="pill">Automação</span><span class="pill">Eletricidade</span><span class="pill">Assistência Técnica</span></div>
+      <p class="small muted" style="margin-top:14px">Acesso inicial: admin / 1234</p>
+      <p id="loginError" class="small" style="color:#b42318;margin-top:8px"></p>
+    </div>
+  </div>
+
+  <div id="appScreen" class="hidden">
+    <div class="shell">
+      <div class="hero">
+        <div class="hero-top">
+          <div class="brand-wrap">
+            <div class="logo">I</div>
+            <div><div class="brand-title">Indusstock Pro</div><div class="brand-sub">App operacional para PC e telemóvel</div></div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-light" onclick="exportarDados()">Exportar</button>
+            <button class="btn btn-soft" onclick="window.scrollTo({top:0,behavior:'smooth'})">Novo registo</button>
+            <button class="btn btn-danger" onclick="logout()">Sair</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="label">Total</div><div class="value" id="sTotal">0</div></div>
+          <div class="stat"><div class="label">Pendentes</div><div class="value" id="sPend">0</div></div>
+          <div class="stat"><div class="label">Em curso</div><div class="value" id="sCurso">0</div></div>
+          <div class="stat"><div class="label">Concluídas</div><div class="value" id="sConcl">0</div></div>
+          <div class="stat"><div class="label">Urgentes</div><div class="value" id="sUrg">0</div></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="card">
+          <h3 id="formTitle">Novo trabalho</h3>
+          <div class="section-sub">Regista a intervenção e atribui o técnico responsável.</div>
+          <div class="row2">
+            <div><label>Nº da obra</label><input id="numero" placeholder="Ex: OB-2026-001"></div>
+            <div><label>Data</label><input id="data" type="date"></div>
+          </div>
+          <div class="grid"><div><label>Nome do cliente</label><input id="cliente" placeholder="Nome do cliente"></div></div>
+          <div class="row2">
+            <div><label>Local</label><input id="local" placeholder="Morada / local da intervenção"></div>
+            <div><label>Tipo de serviço</label>
+              <select id="tipo"><option>Manutenção</option><option>Robótica</option><option>Automação</option><option>Eletricidade</option><option>Assistência Técnica</option></select>
+            </div>
+          </div>
+          <div class="row2">
+            <div><label>Técnico</label><select id="tecnico"></select></div>
+            <div><label>Estado</label><select id="estado"><option>Pendente</option><option>Em curso</option><option>Concluído</option><option>Urgente</option></select></div>
+          </div>
+          <div class="grid"><div><label>Descrição</label><textarea id="descricao" placeholder="Descreve o trabalho realizado ou a realizar"></textarea></div></div>
+          <div class="grid"><div><label>Foto da intervenção</label><input id="foto" type="file" accept="image/*"></div></div>
+          <div class="toolbar"><button id="saveBtn" class="btn btn-primary" onclick="guardarTrabalho()">Adicionar</button><button class="btn btn-soft" onclick="limparFormulario()">Limpar</button></div>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3>Pesquisa e filtros</h3>
+            <div class="section-sub">Encontra rapidamente por cliente, obra, técnico ou estado.</div>
+            <div class="searchbar">
+              <input id="pesquisa" placeholder="Pesquisar por nome do cliente ou nº da obra..." oninput="render()">
+              <select id="filtroEstado" onchange="render()"><option value="">Todos os estados</option><option>Pendente</option><option>Em curso</option><option>Concluído</option><option>Urgente</option></select>
+              <select id="filtroTecnico" onchange="render()"></select>
+              <button class="btn btn-soft" onclick="limparFiltros()">Limpar</button>
+            </div>
+          </div>
+          <div id="lista"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const STORAGE_KEY="indusstock_jobs_v2",LOGIN_KEY="indusstock_login_v2",USER="admin",PASS="1234";
+const tecnicos=["Ricardo Santos","Luís Garrote","Luís Lopes","Fernando Gomes","Diogo Santos","Daniel Pereira"];
+let jobs=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"),editingId=null,fotoBase64="";
+const e=id=>document.getElementById(id);
+
+function populateSelects(){e("tecnico").innerHTML=tecnicos.map(t=>`<option>${t}</option>`).join("");e("filtroTecnico").innerHTML=`<option value="">Todos os técnicos</option>`+tecnicos.map(t=>`<option>${t}</option>`).join("")}
+function login(){const u=e("loginUser").value.trim(),p=e("loginPass").value.trim();if(u===USER&&p===PASS){localStorage.setItem(LOGIN_KEY,"1");e("loginError").textContent="";showApp()}else e("loginError").textContent="Utilizador ou password incorretos."}
+function logout(){localStorage.removeItem(LOGIN_KEY);location.reload()}
+function showApp(){e("loginScreen").classList.add("hidden");e("appScreen").classList.remove("hidden");populateSelects();bindFoto();render()}
+function bindFoto(){e("foto").onchange=function(ev){const file=ev.target.files[0];if(!file){fotoBase64="";return}const reader=new FileReader();reader.onload=()=>{fotoBase64=reader.result};reader.readAsDataURL(file)}}
+function limparFormulario(){editingId=null;fotoBase64="";e("formTitle").textContent="Novo trabalho";e("saveBtn").textContent="Adicionar";["numero","data","cliente","local","descricao","foto"].forEach(id=>e(id).value="");e("tipo").value="Manutenção";e("tecnico").value=tecnicos[0];e("estado").value="Pendente"}
+function saveJobs(){localStorage.setItem(STORAGE_KEY,JSON.stringify(jobs))}
+function guardarTrabalho(){const job={id:editingId||Date.now(),numero:e("numero").value.trim(),data:e("data").value,cliente:e("cliente").value.trim(),local:e("local").value.trim(),tipo:e("tipo").value,tecnico:e("tecnico").value,estado:e("estado").value,descricao:e("descricao").value.trim(),foto:fotoBase64||(editingId?(jobs.find(j=>j.id===editingId)?.foto||""):"")};if(!job.numero||!job.cliente){alert("Preenche o nº da obra e o nome do cliente.");return}if(jobs.some(j=>j.numero.toLowerCase()===job.numero.toLowerCase()&&j.id!==job.id)){alert("Já existe uma obra com esse número.");return}jobs=editingId?jobs.map(j=>j.id===editingId?job:j):[job,...jobs];saveJobs();limparFormulario();render()}
+function editarTrabalho(id){const j=jobs.find(x=>x.id===id);if(!j)return;editingId=id;fotoBase64=j.foto||"";e("formTitle").textContent="Editar trabalho";e("saveBtn").textContent="Atualizar";e("numero").value=j.numero||"";e("data").value=j.data||"";e("cliente").value=j.cliente||"";e("local").value=j.local||"";e("tipo").value=j.tipo||"Manutenção";e("tecnico").value=j.tecnico||tecnicos[0];e("estado").value=j.estado||"Pendente";e("descricao").value=j.descricao||"";window.scrollTo({top:0,behavior:"smooth"})}
+function apagarTrabalho(id){if(!confirm("Queres apagar este trabalho?"))return;jobs=jobs.filter(j=>j.id!==id);saveJobs();render()}
+function limparFiltros(){e("pesquisa").value="";e("filtroEstado").value="";e("filtroTecnico").value="";render()}
+function badgeClass(estado){return estado==="Pendente"?"b-pendente":estado==="Em curso"?"b-curso":estado==="Concluído"?"b-concluido":"b-urgente"}
+function esc(text){return (text||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function render(){const pesquisa=(e("pesquisa")?.value||"").toLowerCase(),estado=e("filtroEstado")?.value||"",tecnico=e("filtroTecnico")?.value||"";const filtrados=jobs.filter(j=>(((j.cliente||"").toLowerCase().includes(pesquisa)||(j.numero||"").toLowerCase().includes(pesquisa))&&(estado?j.estado===estado:true)&&(tecnico?j.tecnico===tecnico:true)));e("sTotal").textContent=jobs.length;e("sPend").textContent=jobs.filter(j=>j.estado==="Pendente").length;e("sCurso").textContent=jobs.filter(j=>j.estado==="Em curso").length;e("sConcl").textContent=jobs.filter(j=>j.estado==="Concluído").length;e("sUrg").textContent=jobs.filter(j=>j.estado==="Urgente").length;const lista=e("lista");if(!filtrados.length){lista.innerHTML='<div class="card empty">Não existem trabalhos com estes filtros.</div>';return}lista.innerHTML=filtrados.map(j=>`<div class="job"><div class="job-head"><div><div class="job-title">${esc(j.numero)} · ${esc(j.cliente)}</div><div class="job-sub">${esc(j.tipo)} · ${esc(j.data||"Sem data")}</div></div><div class="badge ${badgeClass(j.estado)}">${esc(j.estado)}</div></div><div class="meta"><div class="meta-box"><div class="k">Técnico</div><div class="v">${esc(j.tecnico)}</div></div><div class="meta-box"><div class="k">Local</div><div class="v">${esc(j.local||"-")}</div></div></div><div><strong>Descrição:</strong> ${esc(j.descricao||"-")}</div>${j.foto?`<img class="job-photo" src="${j.foto}" alt="Foto da intervenção">`:""}<div class="job-actions"><button class="btn btn-primary" onclick="editarTrabalho(${j.id})">Editar</button><button class="btn btn-soft" onclick="gerarPDF(${j.id})">PDF</button><button class="btn btn-danger" onclick="apagarTrabalho(${j.id})">Apagar</button></div></div>`).join("")}
+function gerarPDF(id){const j=jobs.find(x=>x.id===id);if(!j)return;const foto=j.foto?`<p><img src="${j.foto}" style="max-width:320px;border-radius:16px;border:1px solid #dbe4f0"></p>`:"";const w=window.open("","_blank");w.document.write(`<html><head><title>Relatório ${esc(j.numero)}</title><style>body{font-family:Arial;padding:28px;color:#0f172a}h1{margin:0 0 22px}.box{border:1px solid #dbe4f0;border-radius:16px;padding:16px;margin:10px 0;background:#f8fafc}.k{font-size:12px;color:#64748b}.v{font-weight:700;margin-top:4px}</style></head><body><h1>Relatório de Obra · Indusstock</h1><div class="box"><div class="k">Nº da obra</div><div class="v">${esc(j.numero)}</div></div><div class="box"><div class="k">Cliente</div><div class="v">${esc(j.cliente)}</div></div><div class="box"><div class="k">Local</div><div class="v">${esc(j.local)}</div></div><div class="box"><div class="k">Tipo de serviço</div><div class="v">${esc(j.tipo)}</div></div><div class="box"><div class="k">Técnico</div><div class="v">${esc(j.tecnico)}</div></div><div class="box"><div class="k">Estado</div><div class="v">${esc(j.estado)}</div></div><div class="box"><div class="k">Data</div><div class="v">${esc(j.data)}</div></div><div class="box"><div class="k">Descrição</div><div class="v">${esc(j.descricao)}</div></div>${foto}</body></html>`);w.document.close();w.focus();w.print()}
+function exportarDados(){const blob=new Blob([JSON.stringify(jobs,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="indusstock-dados.json";a.click();URL.revokeObjectURL(a.href)}
+if(localStorage.getItem(LOGIN_KEY)==="1")showApp();
+</script>
+</body>
+</html>
